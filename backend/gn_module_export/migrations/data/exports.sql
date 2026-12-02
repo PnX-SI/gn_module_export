@@ -365,10 +365,10 @@ WITH cda AS (
     s.date_max::date AS "dateFin",
     s.date_max::time as "heureFin",
     t.cd_nom AS "cdNom",
-    t.cd_ref AS "codeHabRef",
-    h.cd_hab AS "habitat",
+    t.cd_ref AS "cdRef",
+    h.cd_hab AS "codeHabRef",
     h.lb_code AS "codeHabitat",
-    'Habref 5.0 2019' AS "versionRef",
+    CASE WHEN h.cd_hab IS NOT NULL THEN 'Habref 5.0 2019' END AS "versionRef",
     cda.acteurs AS "organismeGestionnaireDonnee",
     a.jname ->> 'DEP' AS "nomDepartement",
     a.jcode ->> 'DEP' AS "codeDepartement",
@@ -385,7 +385,7 @@ WITH cda AS (
     (s.altitude_min + s.altitude_max) / 2 AS "altitudeMoyenne",
     s.depth_min AS "profondeurMin",
     s.depth_max as "profondeurMax",
-    (s.depth_max - s.depth_min) / 2 as "profondeurMoyenne",
+    (s.depth_min + s.depth_max) / 2 as "profondeurMoyenne",
     s.observers AS "observateur",
     s.determiner AS "determinateur",
     s.digital_proof AS "uRLPreuveNumerique",
@@ -478,8 +478,8 @@ COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."heureDebut" IS 'Heure du jour,
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."dateFin" IS 'Date du jour, dans le système local de l''observation dans le système grégorien. En cas d’imprécision, cet attribut représente la date la plus récente de la période d''imprécision.';
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."heureFin" IS 'Heure du jour, dans le système local de l''observation dans le système grégorien. En cas d’imprécision, cet attribut représente la date la plus récente de la période d''imprécision.';
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."cdNom" IS 'Identifiant Taxref du nom de l''objet observé';
-COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."codeHabRef" IS 'Identifiant Taxref du taxon correspondant à l''objet observé';
-COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."habitat" IS 'Habitat dans lequel le taxon a été observé';
+COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."cdRef" IS 'Identifiant Taxref du taxon correspondant à l''objet observé';
+COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."codeHabRef" IS 'Identifiant Habref de l''habitat dans lequel le taxon a été observé';
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."codeHabitat" IS 'Code métier de l''habitat où le taxon de l''observation a été identifié';
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."versionRef" IS 'Version de Habref utilisée';
 COMMENT ON COLUMN gn_exports.v_synthese_sinp_dee."organismeGestionnaireDonnee" IS 'Notes : Nom de l’organisme qui détient la Donnée Source (DS) de la DEE et qui en a la responsabilité. Si plusieurs organismes sont nécessaires, les séparer par des virgules.';
